@@ -1,13 +1,17 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronLeft, ChevronRight, ExternalLink, Sparkles, Trees } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Calendar, ExternalLink, Sparkles, Trees } from 'lucide-react';
 import { useLiveNews } from '../hooks/useLiveNews';
 import { useLanguage } from '../context/LanguageContext';
 import { sanitizeHref } from '../utils/safeUrl';
+import {
+  formatObservanceDate,
+  getNextRealTimeObservance,
+} from '../data/environmentalObservances';
 
 interface TickerEntry {
-  kind: 'christmas' | 'news';
+  kind: 'christmas' | 'observance' | 'news';
   id: string;
   tag: string;
   text: string;
@@ -18,12 +22,37 @@ export const NotificationBar: React.FC<{ onOpenChristmas: () => void }> = ({
   onOpenChristmas,
 }) => {
   const { items } = useLiveNews();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [now, setNow] = useState<Date>(() => new Date());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const nextObservance = useMemo(() => getNextRealTimeObservance(now), [now]);
 
   const entries: TickerEntry[] = useMemo(() => {
+    const dateLabel = formatObservanceDate(nextObservance.observance, lang);
+    const countdownLabel = nextObservance.isToday
+      ? t('Hoje', 'Today', '今日')
+      : nextObservance.daysUntil === 1
+        ? t('Amanhã', 'Tomorrow', '明天')
+        : t(
+            `em ${nextObservance.daysUntil} dias`,
+            `in ${nextObservance.daysUntil} days`,
+            `${nextObservance.daysUntil} 天後`
+          );
+
     const list: TickerEntry[] = [
+      {
+        kind: 'observance',
+        id: `obs-${nextObservance.observance.id}`,
+        tag: `${t('Efeméride', 'Observance', '環境紀念日')} · ${dateLabel}`,
+        text: `${nextObservance.observance.title[lang]} (${countdownLabel}) — ${nextObservance.observance.newsHeadline[lang]}`,
+      },
       {
         kind: 'christmas',
         id: 'christmas-greeting',
@@ -47,7 +76,7 @@ export const NotificationBar: React.FC<{ onOpenChristmas: () => void }> = ({
     }
 
     return list;
-  }, [items, t]);
+  }, [items, nextObservance, lang, t]);
 
   useEffect(() => {
     if (entries.length <= 1 || paused) return;
@@ -88,6 +117,11 @@ export const NotificationBar: React.FC<{ onOpenChristmas: () => void }> = ({
               <Trees className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{current.tag}</span>
             </span>
+          ) : current.kind === 'observance' ? (
+            <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#BCE87D] whitespace-nowrap tabular-nums">
+              <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{current.tag}</span>
+            </span>
           ) : (
             <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#BCE87D] whitespace-nowrap">
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
@@ -121,6 +155,13 @@ export const NotificationBar: React.FC<{ onOpenChristmas: () => void }> = ({
                   <Sparkles className="w-3 h-3" aria-hidden="true" />
                   <span>{t('Ver Lembrete', 'View Note', '查看祝福')}</span>
                 </button>
+              ) : current.kind === 'observance' ? (
+                <Link
+                  to="/noticias#efemerides-ambientais"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#8BC53F] text-[#182C61] hover:bg-[#9FD354] font-semibold text-[11px] whitespace-nowrap shrink-0 transition-colors"
+                >
+                  <span>{t('Ver Efemérides', 'View Calendar', '查看紀念日')}</span>
+                </Link>
               ) : (
                 <div className="flex items-center gap-2 shrink-0">
                   <Link

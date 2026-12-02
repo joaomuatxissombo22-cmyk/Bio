@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Calendar, X } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { SafeImage } from '../components/SafeImage';
 import { LiveEnvironmentalNews } from '../components/LiveEnvironmentalNews';
+import { EnvironmentalObservancesSection } from '../components/EnvironmentalObservancesSection';
 import { NewsletterSignup } from '../components/NewsletterSignup';
 import { PageBanner } from '../components/PageBanner';
 import { DynamicHeading } from '../components/DynamicHeading';
@@ -18,9 +19,22 @@ type DisplayNewsArticle = Omit<NewsArticle, 'category'> & { category: string };
 export const NewsPage: React.FC = () => {
   const { news: rawNews } = useSite();
   const { lang, t } = useLanguage();
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState<string>('Todas');
   const [activeArticle, setActiveArticle] = useState<DisplayNewsArticle | null>(null);
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const targetId = location.hash.replace('#', '');
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [location.hash]);
 
   useEffect(() => {
     const articleId = searchParams.get('artigo');
@@ -76,6 +90,9 @@ export const NewsPage: React.FC = () => {
 
       {/* Real-Time National News (ANR & MINAMB Angola) */}
       <LiveEnvironmentalNews />
+
+      {/* Real-Time Monthly Environmental Observances & Briefings */}
+      <EnvironmentalObservancesSection />
 
       {/* Filter Bar */}
       <section className="bg-[#F4F7F5] dark:bg-[#0D1E18] border-b border-neutral-200 dark:border-[#224738]">

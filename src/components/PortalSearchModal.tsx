@@ -16,6 +16,11 @@ import {
   localizeNewsArticle,
   localizeService,
 } from '../i18n/translations';
+import {
+  ENVIRONMENTAL_OBSERVANCES,
+  formatObservanceDate,
+  MONTH_LABELS,
+} from '../data/environmentalObservances';
 
 type SearchScope = 'all' | 'service' | 'article' | 'project' | 'page';
 
@@ -228,7 +233,37 @@ export const PortalSearchModal: React.FC<PortalSearchModalProps> = ({
       },
     ];
 
-    return [...serviceEntries, ...articleEntries, ...projectEntries, ...pageEntries];
+    const observanceEntries: SearchEntry[] = ENVIRONMENTAL_OBSERVANCES.map((obs) => {
+      const dateStr = formatObservanceDate(obs, lang);
+      const monthFull = MONTH_LABELS[lang].full[obs.month - 1];
+      const combined = [
+        obs.title[lang],
+        obs.newsHeadline[lang],
+        obs.summary[lang],
+        obs.theme[lang],
+        dateStr,
+        monthFull,
+        'efemeride efemerides ambiental ambientais data calendario',
+      ].join(' ');
+
+      return {
+        id: obs.id,
+        type: 'article',
+        title: `${dateStr} — ${obs.title[lang]}`,
+        subtitle: obs.newsHeadline[lang],
+        meta: `${t('Efeméride Ambiental', 'Environmental Observance', '環境紀念日')} · ${obs.theme[lang]} · ${monthFull}`,
+        to: '/noticias#efemerides-ambientais',
+        searchText: normalizeText(combined),
+      };
+    });
+
+    return [
+      ...serviceEntries,
+      ...articleEntries,
+      ...observanceEntries,
+      ...projectEntries,
+      ...pageEntries,
+    ];
   }, [rawServices, rawNews, projects, lang, t]);
 
   // Dynamic filtering with multi-token scoring
