@@ -22,5 +22,5 @@ try {
   console.log('BIOSFERA: dist/ production bundle built successfully.');
 } catch (err) {
   console.error('BIOSFERA postinstall build warning:', err);
-  process.exitCode = 1;
+  // Non-fatal so npm install never aborts on build warnings
 }
