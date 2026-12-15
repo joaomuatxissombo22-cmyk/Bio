@@ -903,6 +903,8 @@ function registerBiosferaApp(app, rootDir) {
       process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
     );
 
+    console.log(`[BIOSFERA NOTIFY] Proposal received for ${recipient}:`, summary);
+
     return res.status(200).json({
       dispatched: true,
       recipient,

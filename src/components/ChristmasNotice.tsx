@@ -227,29 +227,7 @@ export const ChristmasNotice: React.FC<{ openSignal?: number }> = ({ openSignal 
             </div>
           </div>
         </motion.div>
-      ) : (
-        <motion.button
-          key="christmas-minimized"
-          type="button"
-          onClick={() => setExpanded(true)}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 12 }}
-          transition={{ duration: 0.25 }}
-          aria-label={t(
-            'Abrir mensagem de Natal e Boas Festas da BIOSFERA',
-            'Open BIOSFERA Christmas & Holiday Greeting',
-            '展開 BIOSFERA 聖誕節慶祝福畫面'
-          )}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 inline-flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] rounded-xl shadow-xl border border-[#F2D16B]/60 bg-gradient-to-r from-[#8E1324] via-[#A81B2E] to-[#0E4A2E] text-white hover:brightness-110 transition-all"
-        >
-          <Trees className="w-4 h-4 text-[#F2D16B] shrink-0" aria-hidden="true" />
-          <span className="text-xs font-semibold whitespace-nowrap">
-            {t('Boas Festas · Natal', 'Merry Christmas', '聖誕快樂')}
-          </span>
-          <Sparkles className="w-3.5 h-3.5 text-[#F2D16B] shrink-0" aria-hidden="true" />
-        </motion.button>
-      )}
+      ) : null}
     </AnimatePresence>
   );
 };

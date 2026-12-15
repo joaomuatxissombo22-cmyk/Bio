@@ -192,6 +192,12 @@ export const ProposalForm: React.FC<ProposalFormProps> = ({
           <span className="font-mono font-semibold tabular-nums">#{submittedRef}</span>.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={`mailto:biosfera.geral@biosfera.ao?subject=Solicitação de Proposta Técnica (Ref: #${submittedRef})`}
+            className="px-5 py-2.5 text-sm font-medium bg-[#1E7E54] text-white rounded-lg hover:bg-[#166945] dark:bg-[#8BC53F] dark:text-[#182C61] dark:hover:bg-[#9FD354] transition-colors inline-flex items-center gap-2"
+          >
+            <span>{t('Confirmar Envio por E-mail', 'Confirm Email Dispatch')}</span>
+          </a>
           <button
             type="button"
             onClick={() => setSubmittedRef(null)}
