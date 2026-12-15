@@ -5,6 +5,7 @@ import { SafeImage } from '../components/SafeImage';
 import { PageBanner } from '../components/PageBanner';
 import { DynamicHeading } from '../components/DynamicHeading';
 import { SustainabilityMetricsChart } from '../components/SustainabilityMetricsChart';
+import { CarbonCalculator } from '../components/CarbonCalculator';
 import { SustainabilityFaq } from '../components/SustainabilityFaq';
 import { useSite } from '../context/SiteContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -111,6 +112,9 @@ export const SustainabilityPage: React.FC = () => {
 
       {/* Interactive Quarterly Waste Management & Environmental Metrics (Recharts) */}
       <SustainabilityMetricsChart />
+
+      {/* Carbon Footprint Calculator for Angola Businesses & Industry */}
+      <CarbonCalculator />
 
       {/* 6 Pillars */}
       <section className="py-16 bg-white dark:bg-[#081410]">

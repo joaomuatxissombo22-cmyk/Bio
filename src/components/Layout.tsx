@@ -20,6 +20,7 @@ import { useTheme } from '../context/ThemeContext';
 import { SiteLanguage, useLanguage } from '../context/LanguageContext';
 import { NAV_LABELS } from '../i18n/translations';
 import { ChristmasNotice } from './ChristmasNotice';
+import { WhatsAppButton } from './WhatsAppButton';
 import { NotificationBar } from './NotificationBar';
 import { SantaHatOverlay } from './SantaHatOverlay';
 import { PortalSearchModal } from './PortalSearchModal';
@@ -510,6 +511,7 @@ export const Layout: React.FC<{
       </footer>
 
       <ChristmasNotice openSignal={christmasOpenSignal} />
+      <WhatsAppButton />
       <PortalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
